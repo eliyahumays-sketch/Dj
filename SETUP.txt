@@ -1,0 +1,36 @@
+DJ ACADEMY — QUICK SETUP
+
+WHAT IS INCLUDED
+- Two-deck touch-friendly DJ studio
+- Built-in original practice grooves (including Jewish-inspired practice rhythms)
+- Add your own audio files
+- Play/pause, cue-to-start, pitch, EQ, filter, echo, loop toggle, crossfader and recording/export
+- Beginner lessons with quizzes and saved progress
+- Smart next-track suggestions using BPM/key labels
+- PWA/offline shell for adding to iPad Home Screen
+- Secure server-side AI teacher function
+
+IMPORTANT ABOUT THE INTERNET AI TEACHER
+The app code is ready to connect to an online OpenAI teacher, but it cannot work until an API key is supplied to the hosting service. This is required for security and billing; never put a secret API key in the public browser code.
+
+ONE-TIME HOST SETUP
+1. Deploy the UNZIPPED contents of this folder to a Netlify site (index.html must be at the site root).
+2. In Netlify: Site configuration → Environment variables → Add variable:
+   OPENAI_API_KEY = your own OpenAI API key
+3. Redeploy the site. The AI Teacher tab will then connect over the internet.
+4. If your account does not have access to the default model name, set OPENAI_MODEL to a model available to your API account. The default in this package is gpt-5.5.
+
+This package does not include an API key or pay for API usage. OpenAI API billing is separate from a ChatGPT subscription.
+
+ADD TO IPAD HOME SCREEN
+Open the deployed HTTPS site in Safari → Share → Add to Home Screen.
+
+MUSIC & LIMITATIONS
+The included practice loops are original synthesized practice audio, not commercial songs. Commercial music cannot be bundled without appropriate licences. Import audio you are authorized to use.
+This is a functional learning prototype, not certified Pioneer hardware software. BPM/key tags for included practice tracks are approximate labels; imported tracks are not automatically analyzed for BPM/key. Recording export depends on browser MediaRecorder support (WebM).
+
+OFFLINE
+The studio and included practice loops are designed to work after the app shell is cached. The AI teacher requires internet.
+
+CURRENT LESSON CONTEXT
+When you open a lesson, the AI teacher receives that lesson's title and teaching text with your question, so it can explain the material you are studying.

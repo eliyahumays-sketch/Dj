@@ -1,0 +1,9 @@
+{
+  "name": "DJ Academy",
+  "short_name": "DJ Academy",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
+  "icons": []
+}

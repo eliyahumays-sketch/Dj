@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b12"><link rel="manifest" href="/manifest.webmanifest">
+<title>DJ Academy</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#182235;--line:#29364d;--txt:#edf3ff;--muted:#9aabc5;--cyan:#42d9ef;--orange:#ff9c42;--green:#59dc9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17243a,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,sans-serif;padding-bottom:32px}
+header{padding:18px 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#080b12ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0;letter-spacing:1px}h1 span{color:var(--cyan)}.sub{color:var(--muted);font-size:12px}
+button,select,input{font:inherit}button{border:1px solid var(--line);background:#202c41;color:var(--txt);border-radius:10px;padding:10px 13px;font-weight:650}button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#087f9a,#2456a5);border:0}button.hot{background:#753a16;border:0}button:disabled{opacity:.4}
+nav{display:flex;gap:7px;padding:12px;overflow:auto}nav button{white-space:nowrap}nav button.active{border-color:var(--cyan);color:var(--cyan);background:#12303b}
+main{padding:0 12px;max-width:1100px;margin:auto}.view{display:none}.view.active{display:block}.panel{background:linear-gradient(145deg,#141e30,#0f1725);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 10px 28px #0003}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.deck{min-width:0}.deckhead{display:flex;justify-content:space-between;align-items:center}.deckhead b{color:var(--cyan);letter-spacing:1px}
+.jog{width:min(44vw,190px);aspect-ratio:1;border-radius:50%;margin:12px auto;background:radial-gradient(circle,#111 0 20%,#283345 21% 23%,#080a0f 24% 53%,#3b4658 54% 56%,#101725 57%);border:5px solid #526078;box-shadow:inset 0 0 25px #000,0 5px 18px #0008;display:grid;place-items:center;touch-action:none}
+.jog:after{content:"";width:26%;height:26%;border-radius:50%;background:linear-gradient(135deg,#36445b,#080b12);border:2px solid #71809b}
+.trackname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.time{font-variant-numeric:tabular-nums;text-align:center;color:var(--cyan);font-size:13px}
+.controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:9px 0}.controls button{padding:8px 10px}
+input[type=range]{width:100%;accent-color:var(--cyan)}.rangeRow{display:grid;grid-template-columns:48px 1fr 42px;gap:8px;align-items:center;margin:7px 0;font-size:12px;color:var(--muted)}
+.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.eq label{text-align:center;font-size:11px;color:var(--muted)}
+.mixrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.libraryitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.libraryitem:last-child{border:0}
+input[type=text]{width:100%;background:#0a111d;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:11px}
+.lesson{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#111a29}.lesson.locked{opacity:.45}
+.chatlog{height:260px;overflow:auto;background:#09111d;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.bubble{padding:9px 11px;border-radius:12px;margin:7px 0;max-width:92%;white-space:pre-wrap}.user{background:#17455b;margin-left:auto}.bot{background:#202b40}.row{display:flex;gap:8px}.row>*{min-width:0}.row input{flex:1}
+.notice{border-left:3px solid var(--orange);padding:8px 10px;background:#291d14;border-radius:6px;color:#f4d6b8;font-size:12px}
+@media(min-width:760px){main{padding:0 22px}.grid{gap:14px}.jog{width:190px}}
+</style>
+</head>
+<body>
+<header><div><h1>DJ <span>ACADEMY</span></h1><div class="sub">Your personal mixing studio</div></div><div class="tiny" id="progressTop">0 / 6 lessons</div></header>
+<nav>
+<button class="active" data-tab="studio">Studio</button><button data-tab="library">Music library</button><button data-tab="course">Lessons</button><button data-tab="teacher">AI teacher</button>
+</nav>
+<main>
+<section id="studio" class="view active">
+<div class="grid">
+<div class="panel deck" id="deckA">
+<div class="deckhead"><b>DECK A</b><span class="tiny" id="bpmA">120 BPM</span></div><div class="jog" id="jogA"></div><div class="trackname" id="nameA">Choose a track</div><div class="time" id="timeA">00:00 / 00:00</div>
+<div class="controls"><button onclick="deckAction('A','play')">▶ / ❚❚</button><button onclick="deckAction('A','cue')">CUE</button><button onclick="deckAction('A','loop')">LOOP</button><button onclick="deckAction('A','echo')">ECHO</button></div>
+<div class="rangeRow"><span>Pitch</span><input id="pitchA" type="range" min="-8" max="8" value="0" oninput="pitch('A',this.value)"><span id="pitchValA">0%</span></div>
+<div class="eq"><label>LOW<input id="lowA" type="range" min="-12" max="12" value="0" oninput="eq('A','low',this.value)"></label><label>MID<input id="midA" type="range" min="-12" max="12" value="0" oninput="eq('A','mid',this.value)"></label><label>HIGH<input id="highA" type="range" min="-12" max="12" value="0" oninput="eq('A','high',this.value)"></label></div>
+<div class="rangeRow"><span>Filter</span><input type="range" min="0" max="100" value="100" oninput="filterDeck('A',this.value)"><span>FX</span></div>
+<button style="width:100%" onclick="openLibrary('A')">＋ ADD SONG TO A</button>
+</div>
+<div class="panel deck" id="deckB">
+<div class="deckhead"><b>DECK B</b><span class="tiny" id="bpmB">120 BPM</span></div><div class="jog" id="jogB"></div><div class="trackname" id="nameB">Choose a track</div><div class="time" id="timeB">00:00 / 00:00</div>
+<div class="controls"><button onclick="deckAction('B','play')">▶ / ❚❚</button><button onclick="deckAction('B','cue')">CUE</button><button onclick="deckAction('B','loop')">LOOP</button><button onclick="deckAction('B','echo')">ECHO</button></div>
+<div class="rangeRow"><span>Pitch</span><input id="pitchB" type="range" min="-8" max="8" value="0" oninput="pitch('B',this.value)"><span id="pitchValB">0%</span></div>
+<div class="eq"><label>LOW<input id="lowB" type="range" min="-12" max="12" value="0" oninput="eq('B','low',this.value)"></label><label>MID<input id="midB" type="range" min="-12" max="12" value="0" oninput="eq('B','mid',this.value)"></label><label>HIGH<input id="highB" type="range" min="-12" max="12" value="0" oninput="eq('B','high',this.value)"></label></div>
+<div class="rangeRow"><span>Filter</span><input type="range" min="0" max="100" value="100" oninput="filterDeck('B',this.value)"><span>FX</span></div>
+<button style="width:100%" onclick="openLibrary('B')">＋ ADD SONG TO B</button>
+</div>
+</div>
+<div class="panel">
+<h3>MIXER</h3>
+<div class="mixrow"><label class="tiny">A VOLUME<input type="range" min="0" max="100" value="85" oninput="volume('A',this.value)"></label><label class="tiny">B VOLUME<input type="range" min="0" max="100" value="85" oninput="volume('B',this.value)"></label></div>
+<div class="rangeRow"><span>A</span><input id="cross" type="range" min="0" max="100" value="50" oninput="crossfade(this.value)"><span>B</span></div>
+<div class="controls"><button class="primary" id="recordBtn" onclick="recordMix()">● RECORD MIX</button><button onclick="stopRecord()">■ STOP / SAVE</button></div><div class="tiny" id="recordState">Recording exports a WebM audio file on supported browsers.</div>
+</div>
+<div class="panel"><h3>SMART TRANSITIONS</h3><div id="suggestions" class="muted">Load a track to see compatible next-song suggestions.</div></div>
+</section>
+<section id="library" class="view">
+<div class="panel"><h2>Music library</h2><input id="search" type="text" placeholder="Search tracks or styles…" oninput="renderLibrary()"><div class="controls"><button onclick="filterCat('All')">All</button><button onclick="filterCat('Jewish-inspired')">Jewish-inspired</button><button onclick="filterCat('House')">House</button><button onclick="filterCat('Disco')">Disco</button><button onclick="filterCat('Pop')">Pop</button></div><div id="trackList"></div>
+<div class="notice">Included tracks are original practice loops generated for this app, not commercial recordings. Use ADD LOCAL SONG to import audio you have permission to use.</div><p><label class="tiny">ADD LOCAL SONG <input type="file" accept="audio/*" multiple id="localFiles"></label></p></div>
+</section>
+<section id="course" class="view">
+<div class="panel"><h2>Beginner DJ course</h2><p class="muted">Start at lesson 1. Pass each short quiz to unlock the next lesson. Your progress is saved on this device.</p><div id="lessons"></div></div>
+<div class="panel" id="lessonDetail"><h3>Welcome</h3>Choose Lesson 1 to begin.</div>
+</section>
+<section id="teacher" class="view">
+<div class="panel"><h2>Your AI DJ teacher</h2><p class="muted">Ask about mixing, beatmatching, EQ, phrasing, transitions, or what to practise next.</p>
+<div class="notice" id="aiStatus">Internet AI requires the secure server connection and API key described in SETUP.txt. The app includes a helpful built-in lesson coach if the AI service is not configured.</div>
+<div class="chatlog" id="chatlog"><div class="bubble bot">Hey DJ! Ask me anything about learning to mix. I can guide you step by step.</div></div>
+<div class="row"><input id="question" type="text" placeholder="Ask your DJ teacher…" onkeydown="if(event.key==='Enter')askTeacher()"><button class="primary" onclick="askTeacher()">SEND</button></div>
+</div>
+</section>
+</main>
+<script>
+const tracks=[
+{id:'j1',name:'Simcha Starter',style:'Jewish-inspired',bpm:120,key:'8A',dur:64,seed:1,desc:'Upbeat celebratory practice groove'},
+{id:'j2',name:'Hora Drive',style:'Jewish-inspired',bpm:124,key:'9A',dur:64,seed:2,desc:'Original hora-flavoured dance rhythm'},
+{id:'h1',name:'Neon Club',style:'House',bpm:124,key:'8A',dur:64,seed:3,desc:'Four-on-the-floor house practice'},
+{id:'h2',name:'Deep Motion',style:'House',bpm:120,key:'7A',dur:64,seed:4,desc:'Deep house bass and percussion'},
+{id:'d1',name:'Disco Lights',style:'Disco',bpm:118,key:'9A',dur:64,seed:5,desc:'Original disco-style groove'},
+{id:'p1',name:'Pop Pulse',style:'Pop',bpm:122,key:'8B',dur:64,seed:6,desc:'Bright pop dance practice'}
+];
+let cat='All', localTracks=[], decks={}, ctx=null, master=null, mediaDest=null, recorder=null, chunks=[];
+const $=id=>document.getElementById(id);
+function audio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);mediaDest=ctx.createMediaStreamDestination();master.connect(mediaDest);['A','B'].forEach(makeDeck)}if(ctx.state==='suspended')ctx.resume();return ctx}
+function makeDeck(k){let el=new Audio();el.crossOrigin='anonymous';el.loop=false;let src=ctx.createMediaElementSource(el),low=ctx.createBiquadFilter(),mid=ctx.createBiquadFilter(),high=ctx.createBiquadFilter(),flt=ctx.createBiquadFilter(),gain=ctx.createGain(),delay=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain();low.type='lowshelf';low.frequency.value=180;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=1;high.type='highshelf';high.frequency.value=5000;flt.type='lowpass';flt.frequency.value=20000;gain.gain.value=.85;wet.gain.value=0;delay.delayTime.value=.35;fb.gain.value=.25;src.connect(low);low.connect(mid);mid.connect(high);high.connect(flt);flt.connect(gain);flt.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(gain);gain.connect(master);decks[k]={el,src,low,mid,high,flt,gain,delay,wet,cue:0,loop:false,track:null,vol:.85,echo:false};el.addEventListener('timeupdate',()=>{$('time'+k).textContent=fmt(el.currentTime)+' / '+fmt(el.duration||0)});el.addEventListener('ended',()=>{if(decks[k].loop&&decks[k].track){el.currentTime=Math.max(0,decks[k].cue);el.play()}})}
+function fmt(s){if(!isFinite(s))s=0;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function makeWav(t){let sr=22050,n=sr*t.dur,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);function str(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);let beat=60/t.bpm;for(let i=0;i<n;i++){let tm=i/sr,ph=(tm%beat)/beat,bar=Math.floor(tm/(beat*4)),x=0;let kick=tm%(beat*1)<.16?Math.sin(2*Math.PI*(55+70*Math.exp(-ph*10))*tm)*Math.exp(-ph*18):0;let sn=(Math.abs((tm%(beat*2))-beat)<.045)?(Math.random()*2-1)*.22:0;let hat=(tm%(beat/2))<.025?(Math.random()*2-1)*.10:0;let bass=Math.sin(2*Math.PI*(t.seed%3===0?65:82)*tm)*(.12+.08*Math.sin(2*Math.PI*tm/4));let chord=Math.sin(2*Math.PI*(220+(t.seed%4)*22)*tm)*.045+Math.sin(2*Math.PI*(277+(t.seed%3)*18)*tm)*.035;x=(kick*.48+sn+hat+bass+chord)*.8;let fade=Math.min(1,tm*4,(t.dur-tm)*4);v.setInt16(44+i*2,Math.max(-1,Math.min(1,x*fade))*32767,true)}return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
+function getTracks(){return [...tracks,...localTracks]}
+function load(k,t){audio();let d=decks[k];d.el.pause();d.track=t;d.el.src=t.url|| (t.url=makeWav(t));d.el.currentTime=0;$('name'+k).textContent=t.name;$('bpm'+k).textContent=t.bpm+' BPM';$('time'+k).textContent='00:00 / '+fmt(t.dur||0);renderSuggestions();switchTab('studio')}
+function openLibrary(k){window.targetDeck=k;switchTab('library');renderLibrary()}
+function renderLibrary(){let q=($('search')?.value||'').toLowerCase();let arr=getTracks().filter(t=>(cat==='All'||t.style===cat)&&(`${t.name} ${t.style} ${t.key}`.toLowerCase().includes(q)));$('trackList').innerHTML=arr.map(t=>`<div class="libraryitem"><div><b>${t.name}</b><div class="tiny">${t.style} · ${t.bpm} BPM · Key ${t.key}</div></div><div class="controls"><button onclick="chooseTrack('${t.id}','A')">A</button><button onclick="chooseTrack('${t.id}','B')">B</button></div></div>`).join('')||'<p class="muted">No tracks found.</p>'}
+function chooseTrack(id,k){let t=getTracks().find(x=>x.id===id);if(t)load(k,t)}
+function filterCat(c){cat=c;renderLibrary()}
+function deckAction(k,a){audio();let d=decks[k];if(!d.track){openLibrary(k);return}if(a==='play'){if(d.el.paused)d.el.play();else d.el.pause()}if(a==='cue'){d.el.pause();d.el.currentTime=d.cue=0}if(a==='loop'){d.loop=!d.loop;$('deck'+k).querySelectorAll('button')[2].style.borderColor=d.loop?'var(--green)':'var(--line)'}if(a==='echo'){d.echo=!d.echo;d.wet.gain.value=d.echo?.28:0;$('deck'+k).querySelectorAll('button')[3].style.borderColor=d.echo?'var(--orange)':'var(--line)'}}
+function pitch(k,v){if(decks[k])decks[k].el.playbackRate=1+Number(v)/100;$('pitchVal'+k).textContent=v+'%'}
+function eq(k,b,v){if(!decks[k])return;decks[k][b].gain.value=Number(v)}
+function filterDeck(k,v){if(decks[k])decks[k].flt.frequency.value=250*Math.pow(80,Number(v)/100)}
+function volume(k,v){if(decks[k]){decks[k].vol=Number(v)/100;crossfade($('cross').value)}}
+function crossfade(v){if(!decks.A||!decks.B)return;let x=Number(v)/100;decks.A.gain.gain.value=decks.A.vol*Math.cos(x*Math.PI/2);decks.B.gain.gain.value=decks.B.vol*Math.sin(x*Math.PI/2)}
+function renderSuggestions(){let a=decks.A?.track||decks.B?.track;if(!a){$('suggestions').textContent='Load a track to see suggestions.';return}let best=getTracks().filter(t=>t.id!==a.id).map(t=>({...t,score:Math.abs(t.bpm-a.bpm)+(t.key===a.key?0:2)})).sort((x,y)=>x.score-y.score).slice(0,3);$('suggestions').innerHTML=best.map(t=>`<div class="libraryitem"><span><b>${t.name}</b><div class="tiny">${t.bpm} BPM · ${t.key} · ${Math.abs(t.bpm-a.bpm)} BPM difference</div></span><button onclick="load('${decks.A.track?'B':'A'}',getTracks().find(x=>x.id==='${t.id}'))">LOAD</button></div>`).join('')}
+function recordMix(){audio();if(!window.MediaRecorder){$('recordState').textContent='Recording is not supported in this browser.';return}try{chunks=[];recorder=new MediaRecorder(mediaDest.stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let b=new Blob(chunks,{type:'audio/webm'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='my-dj-mix.webm';a.click();$('recordState').textContent='Mix saved.'};recorder.start();$('recordState').textContent='Recording… press STOP / SAVE when finished.'}catch(e){$('recordState').textContent='Could not start recording on this browser.'}}
+function stopRecord(){if(recorder&&recorder.state==='recording')recorder.stop()}
+$('localFiles').addEventListener('change',e=>{for(let f of e.target.files){let t={id:'local'+Date.now()+Math.random(),name:f.name.replace(/\.[^.]+$/,''),style:'Your music',bpm:120,key:'—',dur:0,url:URL.createObjectURL(f)};localTracks.push(t)}renderLibrary()});
+function switchTab(tab){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='library')renderLibrary()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function setupJog(k){let el=$('jog'+k),last=null;el.addEventListener('pointerdown',e=>{if(!decks[k]?.track)return;audio();last=e.clientX;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(last===null)return;let d=decks[k],delta=e.clientX-last;last=e.clientX;if(isFinite(d.el.duration))d.el.currentTime=Math.max(0,Math.min(d.el.duration,d.el.currentTime+delta*.035))});['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>last=null))}
+setupJog('A');setupJog('B');
+const course=[
+['Meet the decks','A DJ deck plays one track. The second deck lets you prepare the next track while the first keeps playing.','Which deck can you prepare the next song on?',['A only','B only','Either deck'],2],
+['Start and cue','PLAY starts or pauses a track. CUE returns to the start in this beginner version. Practise starting and stopping both decks.','What does CUE do here?',['Returns to the start','Changes the key','Makes it louder'],0],
+['Beatmatching','Tracks sound smoother together when their beats line up. Start both tracks and listen for the kick drums. Pitch changes playback speed.','What does pitch change?',['Track artwork','Playback speed','Master volume'],1],
+['EQ basics','LOW controls bass, MID controls the middle frequencies, and HIGH controls treble. Reduce bass on one track when the other track needs room.','Which control changes bass?',['LOW','MID','HIGH'],0],
+['The crossfader','The crossfader moves the mix between Deck A and Deck B. Move it slowly while both tracks play.','At the far right, which deck is heard?',['A','B','Both equally'],1],
+['Build a transition','Choose two tracks with close BPM and compatible keys. Start the next track, align the beats, then gradually move the crossfader.','What is a good first check for a smooth blend?',['Different volume only','Close BPM and musical compatibility','Turn everything to maximum'],1]
+];
+let passed=JSON.parse(localStorage.getItem('djPassed')||'[]');\nlet currentLessonIndex=0;\nfunction getCurrentLessonContext(){let l=course[currentLessonIndex];return l?{number:currentLessonIndex+1,title:l[0],teaching:l[1],question:l[2]}:null}
+function renderCourse(){ $('progressTop').textContent=passed.length+' / 6 lessons';$('lessons').innerHTML=course.map((l,i)=>`<div class="lesson ${i>0&&!passed.includes(i-1)?'locked':''}"><b>${i+1}. ${l[0]}</b><div class="tiny">${passed.includes(i)?'✓ Passed':i>0&&!passed.includes(i-1)?'Locked — pass the previous lesson':'Ready to learn'}</div><button ${i>0&&!passed.includes(i-1)?'disabled':''} onclick="showLesson(${i})">OPEN LESSON</button></div>`).join('')}
+function showLesson(i){currentLessonIndex=i;let l=course[i];$('lessonDetail').innerHTML=`<h3>Lesson ${i+1}: ${l[0]}</h3><p>${l[1]}</p><hr style="border-color:var(--line)"><b>${l[2]}</b><div>${l[3].map((x,j)=>`<p><label><input type="radio" name="quiz" value="${j}"> ${x}</label></p>`).join('')}</div><button class="primary" onclick="grade(${i},${l[4]})">CHECK ANSWER</button><p id="gradeMsg" class="tiny"></p>`}
+function grade(i,correct){let val=document.querySelector('input[name=quiz]:checked');if(!val){$('gradeMsg').textContent='Choose an answer first.';return}if(Number(val.value)===correct){if(!passed.includes(i))passed.push(i);localStorage.setItem('djPassed',JSON.stringify(passed));$('gradeMsg').textContent='Correct! Lesson passed and progress saved.';renderCourse()}else $('gradeMsg').textContent='Not quite. Review the lesson and try again.'}
+renderCourse();renderLibrary();
+const localHelp='I can help with beatmatching, phrasing, EQ, transitions, cue points, loops, and practising on the two decks. Tell me what you are trying to do and I will walk you through it.';
+async function askTeacher(){let q=$('question').value.trim();if(!q)return;$('question').value='';addBubble(q,'user');let loading=addBubble('Thinking…','bot');try{let r=await fetch('/.netlify/functions/teacher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,lesson:getCurrentLessonContext(),history:[]})});if(!r.ok)throw Error('AI service not configured');let data=await r.json();loading.textContent=data.answer||localHelp;$('aiStatus').textContent='Connected to your online AI DJ teacher.'}catch(e){loading.textContent='The online AI teacher is not connected yet. '+localHelp+' See SETUP.txt for the one-time secure connection step.'}}
+function addBubble(s,c){let d=document.createElement('div');d.className='bubble '+c;d.textContent=s;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight;return d}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
